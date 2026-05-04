@@ -152,7 +152,7 @@ button { cursor: pointer; font-family: var(--font); border: none; background: no
 .about-block { margin-bottom: 0; }
 .about-text { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
 
-/* Experience — Accordion */
+/* ── Experience — Accordion ── */
 .exp-block { margin-bottom: 0; display: flex; flex-direction: column; gap: 6px; }
 
 .exp-accordion {
@@ -176,8 +176,8 @@ button { cursor: pointer; font-family: var(--font); border: none; background: no
 .exp-toggle:hover { background: var(--card-h); }
 
 .exp-toggle-left { display: flex; flex-direction: column; gap: 2px; }
-.exp-title { font-size: 0.86rem; font-weight: 700; color: var(--text); }
-.exp-company { font-size: 0.72rem; color: var(--accent); font-weight: 600; }
+.exp-title  { font-size: 0.86rem; font-weight: 700; color: var(--text); }
+.exp-company{ font-size: 0.72rem; color: var(--accent); font-weight: 600; }
 
 .exp-toggle-right {
   display: flex; align-items: center; gap: 8px; flex-shrink: 0;
@@ -267,14 +267,13 @@ button { cursor: pointer; font-family: var(--font); border: none; background: no
   scrollbar-color: var(--divider) transparent;
 }
 
+/* ── Project section (left panel) ── */
 .left-header { margin-bottom: 28px; }
-.proj-grid { flex: 1; }
+.proj-grid   { flex: 1; }
 .proj-contact { margin-top: auto; padding-top: 8px; }
 .proj-contact .contact-links { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
-.proj-contact .contact-link {
-  flex: 1; min-width: 180px;
-  justify-content: center;
-}
+.proj-contact .contact-link  { flex: 1; min-width: 180px; justify-content: center; }
+
 .projects-title {
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   font-weight: 800; letter-spacing: -0.4px;
@@ -320,15 +319,9 @@ button { cursor: pointer; font-family: var(--font); border: none; background: no
   font-family: var(--mono); font-size: 0.62rem; font-weight: 500;
   color: var(--accent2); letter-spacing: 0.5px;
 }
-.proj-name {
-  font-size: 0.92rem; font-weight: 700; color: var(--text); line-height: 1.3;
-}
-.proj-desc {
-  font-size: 0.77rem; color: var(--muted); line-height: 1.5; flex: 1;
-}
-.proj-tags {
-  display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px;
-}
+.proj-name { font-size: 0.92rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+.proj-desc { font-size: 0.77rem; color: var(--muted); line-height: 1.5; flex: 1; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
 .proj-tags span {
   background: var(--accent-lt); color: var(--accent);
   border: 1px solid var(--accent-bd);
@@ -382,9 +375,9 @@ button { cursor: pointer; font-family: var(--font); border: none; background: no
   font-family: var(--mono); font-size: 0.72rem; color: var(--accent2);
   margin-bottom: 6px; letter-spacing: 0.5px;
 }
-.modal-icon { font-size: 2.4rem; margin-bottom: 10px; }
+.modal-icon  { font-size: 2.4rem; margin-bottom: 10px; }
 .modal-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; color: var(--text); }
-.modal-desc {
+.modal-desc  {
   color: var(--muted); font-size: 0.88rem; line-height: 1.72;
   margin-bottom: 20px;
   border-left: 3px solid var(--accent-bd);
@@ -399,7 +392,7 @@ button { cursor: pointer; font-family: var(--font); border: none; background: no
 }
 
 /* ════════════════════════════════════════════
-   SCROLLBAR STYLING
+   SCROLLBAR
 ════════════════════════════════════════════ */
 .left-panel::-webkit-scrollbar,
 .right-panel::-webkit-scrollbar { width: 5px; }
@@ -413,48 +406,22 @@ button { cursor: pointer; font-family: var(--font); border: none; background: no
 /* ── Tablet (≤ 900px) ── */
 @media (max-width: 900px) {
   body { overflow: auto; }
+  .layout { flex-direction: column; height: auto; overflow: visible; }
 
-  .layout {
-    flex-direction: column;
-    height: auto;
-    overflow: visible;
-  }
-
-  /* Personal details comes FIRST on mobile */
+  /* Personal details first on mobile */
   .right-panel {
-    width: 100%;
-    min-width: 100%;
-    height: auto;
-    border-left: none;
-    border-bottom: 1px solid var(--divider);
-    order: -1;
-    padding: 28px 20px;
+    width: 100%; min-width: 100%; height: auto;
+    border-left: none; border-bottom: 1px solid var(--divider);
+    order: -1; padding: 28px 20px;
   }
 
-  /* Projects panel full width */
-  .left-panel {
-    height: auto;
-    overflow: visible;
-    padding: 28px 20px;
-  }
+  .left-panel { height: auto; overflow: visible; padding: 28px 20px; }
 
-  /* 2-column project grid on tablet */
-  .proj-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
+  .proj-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
-  /* Contact row wraps to 2 columns */
-  .proj-contact .contact-links {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-  .proj-contact .contact-link {
-    flex: 1 1 calc(50% - 4px);
-    min-width: unset;
-  }
+  .proj-contact .contact-links { flex-direction: row; flex-wrap: wrap; }
+  .proj-contact .contact-link  { flex: 1 1 calc(50% - 4px); min-width: unset; }
 
-  /* Skills 5 columns on tablet */
   .skills-grid { grid-template-columns: repeat(5, 1fr); }
 }
 
@@ -463,34 +430,25 @@ button { cursor: pointer; font-family: var(--font); border: none; background: no
   .right-panel { padding: 22px 16px; }
   .left-panel  { padding: 22px 16px; }
 
-  /* Avatar + name: keep row but shrink avatar */
   .avatar { width: 56px; height: 56px; font-size: 1.15rem; }
   .profile-name { font-size: 0.95rem; }
   .profile-sub  { font-size: 0.68rem; }
 
-  /* Stats row: equal columns */
   .stats-row { gap: 0; }
   .stat { padding: 10px 4px; }
   .stat strong { font-size: 1rem; }
 
-  /* 1-column project grid */
   .proj-grid { grid-template-columns: 1fr; }
 
-  /* Contact links stack vertically */
   .proj-contact .contact-links { flex-direction: column; }
   .proj-contact .contact-link  { flex: 1 1 100%; min-width: unset; }
 
-  /* Skills 3 columns */
   .skills-grid { grid-template-columns: repeat(3, 1fr); }
-
-  /* Projects title smaller */
   .projects-title { font-size: 1.3rem; }
 
-  /* Experience toggle: wrap date below role on tiny screens */
   .exp-toggle { flex-wrap: wrap; gap: 6px; }
   .exp-toggle-right { width: 100%; justify-content: space-between; }
 
-  /* Modal full-width */
   .modal-card { padding: 24px 18px; border-radius: 14px; }
 }
 

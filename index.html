@@ -12,10 +12,9 @@
 </head>
 <body>
 
-<!-- ═══════════════ MAIN SPLIT LAYOUT ═══════════════ -->
 <div class="layout">
 
-  <!-- ══ LEFT PANEL — Projects ══ -->
+  <!-- ══ LEFT — Projects ══ -->
   <main class="left-panel">
     <div class="left-header">
       <h2 class="projects-title">Featured <span class="accent">Projects</span></h2>
@@ -23,15 +22,11 @@
     </div>
 
     <div class="proj-grid">
-
       <div class="proj-card" data-id="0" id="proj-0" tabindex="0" role="button" aria-label="JupyterHub on Kubernetes">
         <div class="proj-num">01</div>
-        <div class="proj-icon">⎈</div>
         <h3 class="proj-name">JupyterHub on Kubernetes</h3>
         <p class="proj-desc">Multi-user Jupyter environment with Helm &amp; RBAC</p>
-        <div class="proj-tags">
-          <span>Kubernetes</span><span>Helm</span><span>Docker</span>
-        </div>
+        <div class="proj-tags"><span>Kubernetes</span><span>Helm</span><span>Docker</span></div>
         <div class="proj-arrow">→</div>
       </div>
 
@@ -39,9 +34,7 @@
         <div class="proj-num">02</div>
         <h3 class="proj-name">R-Journal Android App</h3>
         <p class="proj-desc">Personal journal &amp; habit tracker with widgets</p>
-        <div class="proj-tags">
-          <span>Android</span><span>Kotlin</span><span>Vibe Coding</span>
-        </div>
+        <div class="proj-tags"><span>Android</span><span>Kotlin</span><span>Vibe Coding</span></div>
         <div class="proj-arrow">→</div>
       </div>
 
@@ -49,9 +42,7 @@
         <div class="proj-num">03</div>
         <h3 class="proj-name">WireGuard VPN</h3>
         <p class="proj-desc">Self-hosted VPN in Docker with Ansible automation</p>
-        <div class="proj-tags">
-          <span>WireGuard</span><span>Docker</span><span>Ansible</span>
-        </div>
+        <div class="proj-tags"><span>WireGuard</span><span>Docker</span><span>Ansible</span></div>
         <div class="proj-arrow">→</div>
       </div>
 
@@ -59,9 +50,7 @@
         <div class="proj-num">04</div>
         <h3 class="proj-name">Grafana Dashboard</h3>
         <p class="proj-desc">Infra monitoring with Prometheus &amp; PagerDuty alerts</p>
-        <div class="proj-tags">
-          <span>Grafana</span><span>Prometheus</span><span>Alerting</span>
-        </div>
+        <div class="proj-tags"><span>Grafana</span><span>Prometheus</span><span>Alerting</span></div>
         <div class="proj-arrow">→</div>
       </div>
 
@@ -69,9 +58,7 @@
         <div class="proj-num">05</div>
         <h3 class="proj-name">CI/CD Pipeline Overhaul</h3>
         <p class="proj-desc">Jenkins pipelines reducing deployment time by 60%</p>
-        <div class="proj-tags">
-          <span>Jenkins</span><span>CI/CD</span><span>Python</span>
-        </div>
+        <div class="proj-tags"><span>Jenkins</span><span>CI/CD</span><span>Python</span></div>
         <div class="proj-arrow">→</div>
       </div>
 
@@ -79,15 +66,12 @@
         <div class="proj-num">06</div>
         <h3 class="proj-name">Ansible Server Automation</h3>
         <p class="proj-desc">Automated provisioning across 100+ production nodes</p>
-        <div class="proj-tags">
-          <span>Ansible</span><span>RHEL</span><span>Bash</span>
-        </div>
+        <div class="proj-tags"><span>Ansible</span><span>RHEL</span><span>Bash</span></div>
         <div class="proj-arrow">→</div>
       </div>
-
     </div>
 
-    <!-- Contact — bottom of projects panel -->
+    <!-- Contact at bottom -->
     <div class="proj-contact">
       <div class="divider"></div>
       <div class="contact-links">
@@ -105,13 +89,12 @@
         </a>
       </div>
     </div>
-
   </main>
 
-  <!-- ══ RIGHT PANEL — Personal Details ══ -->
+  <!-- ══ RIGHT — Personal Details ══ -->
   <aside class="right-panel">
 
-    <!-- Avatar + Name row -->
+    <!-- Avatar + Name -->
     <div class="profile-header">
       <div class="avatar-wrap">
         <div class="avatar">ST</div>
@@ -120,6 +103,7 @@
       <div class="profile-block">
         <h1 class="profile-name"><span class="accent">Sai Sriram</span> Thatikonda</h1>
         <p class="profile-sub">Durga Naga Venkata</p>
+        <p class="profile-role"><span class="prompt">&gt;&nbsp;</span><span id="typedText"></span><span class="caret">|</span></p>
       </div>
     </div>
 
@@ -130,6 +114,7 @@
       <div class="stat"><strong>99.9%</strong><span>Uptime</span></div>
     </div>
 
+    <div class="divider"></div>
 
     <!-- About -->
     <div class="about-block">
@@ -139,11 +124,10 @@
 
     <div class="divider"></div>
 
-    <!-- Experience -->
+    <!-- Experience — Collapsible -->
     <div class="exp-block">
       <h2 class="section-label">Experience</h2>
 
-      <!-- Role 1 -->
       <div class="exp-accordion" id="exp-0">
         <button class="exp-toggle" aria-expanded="false" aria-controls="exp-body-0">
           <div class="exp-toggle-left">
@@ -167,7 +151,6 @@
         </div>
       </div>
 
-      <!-- Role 2 -->
       <div class="exp-accordion" id="exp-1">
         <button class="exp-toggle" aria-expanded="false" aria-controls="exp-body-1">
           <div class="exp-toggle-left">
@@ -190,7 +173,6 @@
           </ul>
         </div>
       </div>
-
     </div>
 
     <div class="divider"></div>
@@ -212,14 +194,11 @@
       </div>
     </div>
 
-    <div class="divider"></div>
-
-
   </aside>
 
 </div>
 
-<!-- ═══════════════ PROJECT MODAL ═══════════════ -->
+<!-- Project Modal -->
 <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-label="Project details">
   <div class="modal-card" id="modalCard">
     <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
