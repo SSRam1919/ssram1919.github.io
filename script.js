@@ -1,150 +1,149 @@
 /**
- * script.js — Portfolio interactions
- * Handles: typed text, project modal, experience accordion, stagger reveal
+ * script.js — Premium DevOps Portfolio
+ * Terminal animation · Scroll reveal · Magnetic button
  */
 
-/* ─── Project data ─── */
-const PROJECTS = [
-  {
-    num: '01', icon: '⎈',
-    title: 'JupyterHub on Kubernetes',
-    desc: 'Deployed a multi-user JupyterHub environment on a Kubernetes cluster using Helm charts and persistent volume claims. Configured RBAC, namespace isolation, and horizontal pod autoscaling to support multiple data science teams without resource contention.',
-    tags: ['Kubernetes', 'Helm', 'Docker', 'RBAC', 'PVC', 'Autoscaling']
-  },
-  {
-    num: '02', icon: '📓',
-    title: 'R-Journal Android App',
-    desc: 'Vibe-coded Android app for journalling — a personal tool to track habits, special dates, and tasks. Includes a password generator, home screen widgets for quotes, habit streaks, and quick task views.',
-    tags: ['Android', 'Kotlin', 'Room DB', 'Jetpack Compose']
-  },
-  {
-    num: '03', icon: '🔒',
-    title: 'WireGuard VPN with Docker',
-    desc: 'Set up a secure, self-hosted VPN using WireGuard inside Docker containers. Automated peer key generation and configuration via shell scripts. Deployed on cloud VMs with firewall rules managed through Ansible playbooks.',
-    tags: ['WireGuard', 'Docker', 'Ansible', 'Networking', 'Shell', 'VPN']
-  },
-  {
-    num: '04', icon: '📊',
-    title: 'Grafana Monitoring Dashboard',
-    desc: 'Designed a comprehensive monitoring stack using Grafana and Prometheus to track infrastructure metrics, pod health, and application SLOs. Integrated PagerDuty for on-call escalation and configured alert rules for critical thresholds.',
-    tags: ['Grafana', 'Prometheus', 'PagerDuty', 'Alerting', 'Observability']
-  },
-  {
-    num: '05', icon: '⚙️',
-    title: 'CI/CD Pipeline Overhaul',
-    desc: 'Re-architected legacy deployment pipelines into declarative Jenkins pipelines with parallel stages, automated rollback, and Slack notifications. Reduced deployment time by 60% and eliminated manual release steps.',
-    tags: ['Jenkins', 'CI/CD', 'Groovy', 'Python', 'Slack', 'Docker']
-  },
-  {
-    num: '06', icon: '🤖',
-    title: 'Ansible Server Automation',
-    desc: 'Wrote modular Ansible roles to provision, harden, and configure over 100 RHEL/Ubuntu nodes. Covered package management, user access, SSH hardening, firewall rules, and monitoring agent installation — all idempotent and version-controlled.',
-    tags: ['Ansible', 'RHEL', 'Ubuntu', 'Bash', 'Security Hardening']
-  }
+/* ─────────────────────────────────────────
+   TERMINAL ANIMATION
+───────────────────────────────────────── */
+const terminalSteps = [
+  { revealId: 'out-whoami',   delay: 600  },
+  { showId:   'cmd-role',     delay: 1100 },
+  { revealId: 'out-role',     delay: 1400 },
+  { showId:   'cmd-focus',    delay: 1900 },
+  { revealId: 'out-focus',    delay: 2200 },
+  { showId:   'cmd-learning', delay: 2700 },
+  { revealId: 'out-learning', delay: 3000 },
 ];
 
-/* ─── Typed text animation ─── */
-const phrases = [
-  'DevOps Engineer',
-  'Kubernetes Specialist',
-  'Automation Enthusiast',
-  'CI/CD Pipeline Builder',
-  'Cloud Infrastructure Pro'
-];
-
-const typedEl = document.getElementById('typedText');
-let pi = 0, ci = 0, deleting = false;
-
-function typeLoop() {
-  const word = phrases[pi];
-  typedEl.textContent = deleting ? word.slice(0, ci - 1) : word.slice(0, ci + 1);
-  deleting ? ci-- : ci++;
-  if (!deleting && ci === word.length) {
-    setTimeout(() => { deleting = true; typeLoop(); }, 1800);
-    return;
-  }
-  if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
-  setTimeout(typeLoop, deleting ? 55 : 85);
-}
-setTimeout(typeLoop, 600);
-
-/* ─── Project Modal ─── */
-const modalBg      = document.getElementById('modalBg');
-const modalClose   = document.getElementById('modalClose');
-const modalContent = document.getElementById('modalContent');
-
-function openModal(id) {
-  const p = PROJECTS[id];
-  if (!p) return;
-  modalContent.innerHTML = `
-    <p class="modal-num">${p.num}</p>
-    <div class="modal-icon">${p.icon}</div>
-    <h2 class="modal-title">${p.title}</h2>
-    <p class="modal-desc">${p.desc}</p>
-    <div class="modal-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
-  `;
-  modalBg.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal() {
-  modalBg.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-document.querySelectorAll('.proj-card').forEach(card => {
-  card.addEventListener('click', () => openModal(+card.dataset.id));
-  card.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(+card.dataset.id); }
+function runTerminal() {
+  terminalSteps.forEach(step => {
+    setTimeout(() => {
+      const id = step.revealId || step.showId;
+      const el = document.getElementById(id);
+      if (el) el.style.display = step.revealId ? 'block' : 'flex';
+    }, step.delay);
   });
-});
 
-modalClose.addEventListener('click', closeModal);
-modalBg.addEventListener('click', e => { if (e.target === modalBg) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-/* ─── Experience Accordion ─── */
-document.querySelectorAll('.exp-toggle').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const body   = document.getElementById(btn.getAttribute('aria-controls'));
-    const isOpen = btn.getAttribute('aria-expanded') === 'true';
-
-    // Close all first
-    document.querySelectorAll('.exp-toggle').forEach(other => {
-      other.setAttribute('aria-expanded', 'false');
-      const ob = document.getElementById(other.getAttribute('aria-controls'));
-      if (ob) ob.classList.remove('open');
-    });
-
-    // Open clicked one if it was closed
-    if (!isOpen) {
-      btn.setAttribute('aria-expanded', 'true');
-      body.classList.add('open');
+  // Move cursor to end after last step
+  setTimeout(() => {
+    const cursor = document.getElementById('termCursor');
+    if (cursor) {
+      const body = document.getElementById('terminalBody');
+      if (body) body.appendChild(cursor);
     }
-  });
-});
+  }, 3200);
+}
 
-/* ─── Stagger reveal on load ─── */
-function staggerReveal() {
-  document.querySelectorAll('.proj-card').forEach((el, i) => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(16px)';
-    setTimeout(() => {
-      el.style.transition = 'opacity 0.4s ease, transform 0.4s ease, border-color 0.25s ease, box-shadow 0.25s ease';
-      el.style.opacity = '1';
-      el.style.transform = 'translateY(0)';
-    }, 80 + i * 70);
-  });
+/* ─────────────────────────────────────────
+   SCROLL REVEAL (IntersectionObserver)
+───────────────────────────────────────── */
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger children in same parent
+          const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+          const idx = siblings.indexOf(entry.target);
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, idx * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+  els.forEach(el => observer.observe(el));
+}
 
-  document.querySelectorAll('.stat, .sk, .contact-link').forEach((el, i) => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateX(-8px)';
-    setTimeout(() => {
-      el.style.transition = 'opacity 0.35s ease, transform 0.35s ease, border-color 0.2s, background 0.2s, box-shadow 0.2s';
-      el.style.opacity = '1';
-      el.style.transform = 'translateX(0)';
-    }, 100 + i * 40);
+/* ─────────────────────────────────────────
+   MAGNETIC BUTTON
+───────────────────────────────────────── */
+function initMagnetic() {
+  document.querySelectorAll('.magnetic').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) * 0.25;
+      const dy = (e.clientY - cy) * 0.25;
+      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
   });
 }
 
-document.addEventListener('DOMContentLoaded', staggerReveal);
+/* ─────────────────────────────────────────
+   TECH TAG HOVER GLOW
+───────────────────────────────────────── */
+function initTagHovers() {
+  document.querySelectorAll('.sc-tag').forEach(tag => {
+    tag.addEventListener('mouseenter', () => {
+      tag.style.boxShadow = '0 0 10px rgba(0,212,170,0.2)';
+    });
+    tag.addEventListener('mouseleave', () => {
+      tag.style.boxShadow = '';
+    });
+  });
+}
+
+/* ─────────────────────────────────────────
+   SIDEBAR ACTIVE SECTION HIGHLIGHT
+   (highlights dot/year on timeline while scrolling)
+───────────────────────────────────────── */
+function initTimelineObserver() {
+  const items = document.querySelectorAll('.tl-item');
+  const dotObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        const dot = entry.target.querySelector('.tl-dot');
+        if (!dot) return;
+        if (entry.isIntersecting) {
+          dot.style.background = 'var(--accent)';
+          dot.style.boxShadow = '0 0 0 3px rgba(0,212,170,0.2)';
+        } else {
+          if (!dot.classList.contains('tl-dot-active')) {
+            dot.style.background = '';
+            dot.style.boxShadow = '';
+          }
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+  items.forEach(item => dotObserver.observe(item));
+}
+
+/* ─────────────────────────────────────────
+   ACHIEVEMENT CARD SUBTLE GLOW ON HOVER
+───────────────────────────────────────── */
+function initCardGlow() {
+  document.querySelectorAll('.ach-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(0,212,170,0.06) 0%, rgba(255,255,255,0.02) 60%)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.background = '';
+    });
+  });
+}
+
+/* ─────────────────────────────────────────
+   INIT
+───────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  runTerminal();
+  initReveal();
+  initMagnetic();
+  initTagHovers();
+  initTimelineObserver();
+  initCardGlow();
+});
