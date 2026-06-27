@@ -1,412 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Sai Sriram Thatikonda — DevOps Engineer, Kubernetes Specialist, Platform Engineering."/>
-  <title>Sai Sriram · DevOps Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sai Sriram - DevOps Engineer & Technical Support Lead">
+    <title>Sai Sriram | DevOps Engineer</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="layout">
+    <header class="header" id="navbar">
+        <div class="header-container">
+            <a href="#" class="logo">Sai Sriram</a>
+            
+            <nav class="nav-desktop">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
 
-  <!-- ══════════════════════════════
-       LEFT SIDEBAR
-  ══════════════════════════════ -->
-  <aside class="sidebar" id="sidebar">
-
-    <div class="sidebar-inner">
-      <!-- Avatar -->
-      <div class="avatar-section">
-        <div class="avatar-ring">
-          <div class="avatar-initials">SS</div>
+            <button class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
-        <div class="avail-badge">
-          <span class="avail-dot"></span>
-          Available for opportunities
-        </div>
-      </div>
 
-      <!-- Name & Role -->
-      <div class="profile-info">
-        <h1 class="profile-name">Sai Sriram<br><span>Thatikonda</span></h1>
-        <p class="profile-role">Technical Support Lead</p>
-        <p class="profile-company">@ Tata Consultancy Services</p>
-      </div>
-
-      <!-- Quick Stats -->
-      <div class="sidebar-stats">
-        <div class="s-stat">
-          <strong>5+</strong>
-          <span>Years Exp.</span>
+        <div class="mobile-menu" id="mobile-menu">
+            <button class="close-menu" id="close-menu-btn" aria-label="Close menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#experience" class="mobile-link">Experience</a>
+            <a href="#projects" class="mobile-link">Projects</a>
+            <a href="#contact" class="mobile-link">Contact</a>
         </div>
-        <div class="s-stat">
-          <strong>100+</strong>
-          <span>Nodes Managed</span>
-        </div>
-        <div class="s-stat">
-          <strong>7</strong>
-          <span>Team Size</span>
-        </div>
-      </div>
+    </header>
 
-      <!-- Contact -->
-      <nav class="contact-nav" aria-label="Contact links">
-        <a href="mailto:tdnvssriram@gmail.com" class="contact-item" id="email-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-          <span>tdnvssriram@gmail.com</span>
-        </a>
-        <a href="https://github.com/SSRam1919" target="_blank" rel="noopener" class="contact-item" id="github-link">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.167 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-          <span>github.com/SSRam1919</span>
-        </a>
-        <a href="https://linkedin.com/in/sai-sriram-thatikonda" target="_blank" rel="noopener" class="contact-item" id="linkedin-link">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-          <span>LinkedIn Profile</span>
-        </a>
-      </nav>
+    <main class="main-content">
+        
+        <section id="hero" class="fade-in-up">
+            <h1 class="hero-title">
+                Hi, I'm Sai Sriram.<br>I build <span class="accent-text">reliable infrastructure</span>.
+            </h1>
+            <p class="hero-subtitle">
+                I'm a DevOps-focused engineer and Technical Support Lead at TCS with 5+ years of experience operating production Kubernetes clusters, automating infrastructure, and making deployments boring (in the best way).
+            </p>
+            <div class="hero-cta">
+                <a href="#experience" class="btn btn-primary">View Experience</a>
+                <a href="#" class="btn btn-text">Download Resume</a>
+            </div>
+        </section>
 
-      <!-- Resume -->
-      <a href="#" class="resume-btn magnetic" id="resume-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Resume
-      </a>
+        <section id="about" class="fade-in-up">
+            <h2 class="section-title">About</h2>
+            <div class="about-text">
+                <p>I've spent the last 5+ years bridging the gap between development and operations. Currently leading a team of 7 engineers at TCS, I focus on self-healing systems, infrastructure automation, and cloud-native architecture.</p>
+                <p>I believe great infrastructure is invisible: it just works.</p>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <h3>⎈ Kubernetes</h3>
+                    <p>Cluster ops, RBAC, Helm</p>
+                </div>
+                <div class="pillar-card">
+                    <h3>⚙ Automation</h3>
+                    <p>Ansible, Python, Bash</p>
+                </div>
+                <div class="pillar-card">
+                    <h3>🔁 CI/CD</h3>
+                    <p>Jenkins, GitOps</p>
+                </div>
+                <div class="pillar-card">
+                    <h3>📊 Observability</h3>
+                    <p>Grafana, Prometheus</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="fade-in-up">
+            <h2 class="section-title">Experience</h2>
+            <div class="experience-list">
+                
+                <div class="experience-item">
+                    <div class="experience-meta">
+                        <span class="date">2023 — Present</span>
+                        <span class="company">Tata Consultancy Services</span>
+                    </div>
+                    <div class="experience-content">
+                        <h3 class="role">Technical Support Lead</h3>
+                        <ul class="impact-list">
+                            <li>Lead a team of 7 engineers, overseeing infrastructure automation and platform support.</li>
+                            <li>Re-architected legacy Jenkins pipelines with declarative syntax and parallel stages, cutting deployment time by 60%.</li>
+                            <li>Mentored team on DevOps best practices, transitioning the team from manual support to automated operations.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-meta">
+                        <span class="date">2021 — 2023</span>
+                        <span class="company">Tata Consultancy Services</span>
+                    </div>
+                    <div class="experience-content">
+                        <h3 class="role">Technical Support Engineer</h3>
+                        <ul class="impact-list">
+                            <li>Administered multi-user JupyterHub environments on Kubernetes, managing Docker/K8s solutions at scale.</li>
+                            <li>Automated resource monitoring and storage quota alerting using Ansible, Python, and Bash.</li>
+                            <li>Scripted idle GPU detection systems, significantly improving cluster resource utilization.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="projects" class="fade-in-up">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-list">
+                
+                <article class="project-card clickable" data-modal-target="modal-rjournal">
+                    <h3 class="project-title">R-Journal — Your Personal Daily Journal</h3>
+                    <p class="project-description">A modern, privacy-first Android journaling application that makes daily reflection as effortless as sending a text message, built with an AI-assisted engineering workflow.</p>
+                    <ul class="tech-tags">
+                        <li>Kotlin</li>
+                        <li>Jetpack Compose</li>
+                        <li>Room DB</li>
+                        <li>Agentic AI</li>
+                    </ul>
+                </article>
+
+                <article class="project-card">
+                    <h3 class="project-title">CI/CD Pipeline Overhaul</h3>
+                    <p class="project-description">Re-architected legacy Jenkins pipelines with declarative syntax, parallel stages, and automated rollback. Deployment time cut by 60%.</p>
+                    <ul class="tech-tags">
+                        <li>Jenkins</li>
+                        <li>Groovy</li>
+                        <li>Docker</li>
+                    </ul>
+                </article>
+
+                <article class="project-card">
+                    <h3 class="project-title">Ansible Server Automation</h3>
+                    <p class="project-description">Authored modular Ansible roles to provision, harden, and configure 100+ RHEL/Ubuntu nodes covering SSH, firewalls, and monitoring.</p>
+                    <ul class="tech-tags">
+                        <li>Ansible</li>
+                        <li>RHEL</li>
+                        <li>Security</li>
+                    </ul>
+                </article>
+
+                <article class="project-card">
+                    <h3 class="project-title">GPU Resource Optimization</h3>
+                    <p class="project-description">Scripted idle GPU detection and user notification system for shared K8s infrastructure, reducing wasted compute hours.</p>
+                    <ul class="tech-tags">
+                        <li>Kubernetes</li>
+                        <li>Python</li>
+                        <li>Monitoring</li>
+                    </ul>
+                </article>
+
+                <article class="project-card">
+                    <h3 class="project-title">Storage Monitoring Automation</h3>
+                    <p class="project-description">Built automated email alerting for JupyterHub users exceeding storage quotas, eliminating manual checks.</p>
+                    <ul class="tech-tags">
+                        <li>Python</li>
+                        <li>Bash</li>
+                        <li>Cron</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="contact" class="fade-in-up text-center">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-text">I'm currently looking for new DevOps/SRE opportunities. My inbox is always open, whether you have a question or just want to say hi.</p>
+            <a href="mailto:hello@example.com" class="btn btn-outline">Say Hello</a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+        </div>
+        <p>Designed & Built by Sai Sriram</p>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal-rjournal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Close modal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-body">
+                <h3 class="modal-title">R-Journal — Your Personal Daily Journal</h3>
+                <div class="modal-scrollable">
+                    <h4>Detailed Description</h4>
+                    <p>R-Journal reimagines traditional journaling by organizing each day as a dedicated chat conversation. Instead of writing on a blank page, users record thoughts in a messaging-style interface, making journaling faster, more engaging, and easier to maintain.</p>
+                    <p>Built entirely in Kotlin using Jetpack Compose and the MVVM architecture, the application emphasizes smooth user experience, privacy, and maintainability. All journal entries, moods, and media are stored locally using Room Database, ensuring complete offline functionality and data ownership.</p>
+                    <p>Throughout development, Agentic AI tools were integrated into the software engineering workflow to assist with system design, UI implementation, architecture decisions, debugging, code generation, and rapid feature iteration, while the overall product design, feature planning, integration, testing, and technical decision-making remained developer-driven.</p>
+
+                    <h4>Key Features</h4>
+                    <ul class="modal-list">
+                        <li><strong>Conversational Journaling:</strong> A WhatsApp-inspired chat interface that makes writing daily thoughts quick and intuitive.</li>
+                        <li><strong>Rich Media Support:</strong> Capture or attach images with automatic compression while keeping all data stored locally on the device.</li>
+                        <li><strong>Advanced Chat Interactions:</strong> Swipe-to-reply functionality, reply previews, persistent reply metadata, and smooth auto-scroll to referenced messages.</li>
+                        <li><strong>Smart Day Detection:</strong> Automatically categorizes late-night entries while preserving historical journal integrity by preventing edits to past days.</li>
+                        <li><strong>Mood Tracking:</strong> Animated emoji-based mood logging for quick daily emotional reflection.</li>
+                        <li><strong>Offline & Privacy First:</strong> No cloud dependency—every journal entry remains private and accessible without an internet connection.</li>
+                        <li><strong>Advanced Task Management:</strong> A built-in robust task manager featuring swipe-to-complete fluid animations, advanced filtering (Active, Completed, Overdue), sorting options (Due Date, Priority), and a real-time statistics summary.</li>
+                        <li><strong>Integrated Habit Tracker:</strong> Comprehensive habit tracking complete with a 7-day heatmap grid view, yearly overview statistics, and a compact dashboard widget for quick daily toggling.</li>
+                        <li><strong>Visual Journal Archive:</strong> A beautiful, grid-based archive for past entries featuring summarized cards that instantly display mood emojis, total message count, and attached image counts at a glance.</li>
+                        <li><strong>Event & Milestone Indicators:</strong> Native integration for tracking important dates (like Birthdays 🎉 and Anniversaries 💍), which are surfaced directly on the journal archive cards.</li>
+                        <li><strong>Full-Screen Media Viewer:</strong> While the chat interface supports inline images, tapping any image seamlessly transitions into a dedicated, full-screen gallery viewer.</li>
+                        <li><strong>Dynamic App Theming:</strong> Support for custom thematic designs (such as a "Blue Sky" theme) that dynamically apply unique, immersive backgrounds and UI color accents across the app.</li>
+                    </ul>
+
+                    <h4>Technical Stack</h4>
+                    <ul class="modal-list">
+                        <li><strong>Language:</strong> Kotlin</li>
+                        <li><strong>UI Framework:</strong> Jetpack Compose (Material 3)</li>
+                        <li><strong>Architecture:</strong> MVVM with Coroutines and StateFlow</li>
+                        <li><strong>Database:</strong> Room Database with custom JSON TypeConverters</li>
+                        <li><strong>Image Handling:</strong> Coil, FileProvider</li>
+                        <li><strong>Development Workflow:</strong> AI-assisted software development using Agentic AI IDEs for rapid prototyping, implementation, debugging, and iterative development.</li>
+                    </ul>
+
+                    <h4>Technical Challenges & Achievements</h4>
+                    <ul class="modal-list">
+                        <li><strong>Complex UI State Management:</strong> Built a responsive chat interface supporting reply chains, animated message highlighting, and efficient state synchronization using StateFlow.</li>
+                        <li><strong>Custom Data Serialization:</strong> Designed custom Room TypeConverters to persist nested reply metadata, mood information, and complex message structures.</li>
+                        <li><strong>Performance Optimization:</strong> Improved scrolling performance using stable keys in LazyColumn and optimized rendering for media-rich conversations.</li>
+                        <li><strong>AI-Accelerated Development:</strong> Successfully combined developer expertise with Agentic AI to rapidly prototype features, resolve implementation challenges, and streamline the end-to-end development process while maintaining production-quality architecture and code organization.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
 
-  </aside>
-
-  <!-- ══════════════════════════════
-       CENTER CONTENT
-  ══════════════════════════════ -->
-  <main class="center" id="center">
-
-    <!-- Hero: Terminal -->
-    <section class="section hero-section" id="hero">
-      <div class="terminal-window">
-        <div class="terminal-titlebar">
-          <span class="tb-dot tb-red"></span>
-          <span class="tb-dot tb-yellow"></span>
-          <span class="tb-dot tb-green"></span>
-          <span class="tb-title">sriram@devops ~ bash</span>
-        </div>
-        <div class="terminal-body" id="terminalBody">
-          <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">whoami</span></div>
-          <div class="t-output t-hidden" id="out-whoami">Sai Sriram Thatikonda</div>
-          <div class="t-line t-hidden" id="cmd-role"><span class="t-prompt">$</span> <span class="t-cmd">role</span></div>
-          <div class="t-output t-hidden" id="out-role">Technical Support Lead → DevOps Engineer</div>
-          <div class="t-line t-hidden" id="cmd-focus"><span class="t-prompt">$</span> <span class="t-cmd">focus</span></div>
-          <div class="t-output t-hidden" id="out-focus"><span class="t-accent">DevOps</span> | <span class="t-accent">Kubernetes</span> | <span class="t-accent">Automation</span></div>
-          <div class="t-line t-hidden" id="cmd-learning"><span class="t-prompt">$</span> <span class="t-cmd">learning</span></div>
-          <div class="t-output t-hidden" id="out-learning">Terraform | GitOps | Cloud Native</div>
-          <div class="t-cursor" id="termCursor">▋</div>
-        </div>
-      </div>
-
-      <div class="hero-tagline reveal">
-        <h2>Building reliable infrastructure,<br><span class="accent-text">one automation at a time.</span></h2>
-        <p>5+ years operating production Kubernetes clusters, CI/CD pipelines, and Linux infrastructure at scale.</p>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="section-label reveal">About</div>
-      <div class="about-grid reveal">
-        <div class="about-text">
-          <p>I'm a DevOps-focused engineer at <strong>TCS</strong> with a background in platform support, infrastructure automation, and Kubernetes administration. I've spent the last 5+ years bridging the gap between development and operations — building self-healing systems, automating repetitive work, and making deployments boring (in the best way).</p>
-          <p>Currently leading a team of 7 engineers while actively expanding into <strong>Terraform</strong>, <strong>GitOps</strong>, and <strong>cloud-native architecture</strong>. I believe great infrastructure is invisible: it just works.</p>
-        </div>
-        <div class="about-pillars">
-          <div class="pillar">
-            <div class="pillar-icon">⎈</div>
-            <div class="pillar-text">
-              <strong>Kubernetes</strong>
-              <span>Cluster ops, RBAC, Helm</span>
-            </div>
-          </div>
-          <div class="pillar">
-            <div class="pillar-icon">⚙</div>
-            <div class="pillar-text">
-              <strong>Automation</strong>
-              <span>Ansible, Python, Bash</span>
-            </div>
-          </div>
-          <div class="pillar">
-            <div class="pillar-icon">🔁</div>
-            <div class="pillar-text">
-              <strong>CI/CD</strong>
-              <span>Jenkins, GitOps</span>
-            </div>
-          </div>
-          <div class="pillar">
-            <div class="pillar-icon">📊</div>
-            <div class="pillar-text">
-              <strong>Observability</strong>
-              <span>Grafana, Prometheus</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Timeline -->
-    <section class="section" id="timeline">
-      <div class="section-label reveal">Career Timeline</div>
-      <div class="timeline">
-
-        <div class="tl-item reveal" data-year="2021">
-          <div class="tl-marker">
-            <div class="tl-dot"></div>
-            <div class="tl-line"></div>
-          </div>
-          <div class="tl-content">
-            <div class="tl-year">2021</div>
-            <h3 class="tl-title">Technical Support Engineer</h3>
-            <p class="tl-company">Tata Consultancy Services</p>
-            <p class="tl-desc">Joined TCS supporting JupyterHub on Kubernetes. Administered multi-user notebook environments, implemented Docker/K8s solutions, and automated resource monitoring with Ansible.</p>
-            <div class="tl-tags"><span>Kubernetes</span><span>Docker</span><span>Ansible</span><span>JupyterHub</span></div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal" data-year="2023">
-          <div class="tl-marker">
-            <div class="tl-dot"></div>
-            <div class="tl-line"></div>
-          </div>
-          <div class="tl-content">
-            <div class="tl-year">2023</div>
-            <h3 class="tl-title">Technical Support Lead</h3>
-            <p class="tl-company">Tata Consultancy Services</p>
-            <p class="tl-desc">Promoted to lead a team of 7. Oversaw infrastructure automation decisions, introduced CI/CD pipeline improvements, reduced deployment time by 60%, and mentored engineers on DevOps best practices.</p>
-            <div class="tl-tags"><span>Team Lead</span><span>Jenkins</span><span>CI/CD</span><span>Python</span></div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal" data-year="2025">
-          <div class="tl-marker">
-            <div class="tl-dot tl-dot-active"></div>
-            <div class="tl-line"></div>
-          </div>
-          <div class="tl-content">
-            <div class="tl-year tl-year-active">2025 — Now</div>
-            <h3 class="tl-title">Kubernetes & Platform Engineering</h3>
-            <p class="tl-company">Learning Journey</p>
-            <p class="tl-desc">Deep-diving into cloud-native platforms — Terraform for IaC, GitOps workflows with ArgoCD, AWS cloud services, and open-source platform engineering projects.</p>
-            <div class="tl-tags"><span>Terraform</span><span>GitOps</span><span>AWS</span><span>ArgoCD</span></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Achievements -->
-    <section class="section" id="achievements">
-      <div class="section-label reveal">Featured Achievements</div>
-      <div class="achievement-grid">
-
-        <div class="ach-card reveal">
-          <div class="ach-header">
-            <div class="ach-icon">💾</div>
-            <div class="ach-metric"><span>100%</span> Automated</div>
-          </div>
-          <h3>Storage Monitoring Automation</h3>
-          <p>Built automated email alerting for JupyterHub users exceeding storage quotas — eliminating manual checks and improving resource awareness across the platform.</p>
-          <div class="ach-tags"><span>Python</span><span>Bash</span><span>Cron</span></div>
-        </div>
-
-        <div class="ach-card reveal">
-          <div class="ach-header">
-            <div class="ach-icon">🖥</div>
-            <div class="ach-metric"><span>GPU</span> Optimized</div>
-          </div>
-          <h3>GPU Resource Optimization</h3>
-          <p>Scripted idle GPU detection and user notification system, significantly improving cluster resource utilization and reducing wasted compute hours on shared infrastructure.</p>
-          <div class="ach-tags"><span>Kubernetes</span><span>Python</span><span>Monitoring</span></div>
-        </div>
-
-        <div class="ach-card reveal">
-          <div class="ach-header">
-            <div class="ach-icon">⎈</div>
-            <div class="ach-metric"><span>60%</span> Faster</div>
-          </div>
-          <h3>CI/CD Pipeline Overhaul</h3>
-          <p>Re-architected legacy Jenkins pipelines with declarative syntax, parallel stages, and automated rollback. Deployment time cut by 60%, manual steps eliminated entirely.</p>
-          <div class="ach-tags"><span>Jenkins</span><span>Groovy</span><span>Docker</span></div>
-        </div>
-
-        <div class="ach-card reveal">
-          <div class="ach-header">
-            <div class="ach-icon">🤖</div>
-            <div class="ach-metric"><span>100+</span> Nodes</div>
-          </div>
-          <h3>Ansible Server Automation</h3>
-          <p>Authored modular Ansible roles to provision, harden, and configure 100+ RHEL/Ubuntu nodes — covering SSH hardening, firewall rules, user access, and monitoring agents.</p>
-          <div class="ach-tags"><span>Ansible</span><span>RHEL</span><span>Security</span></div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Learning Roadmap -->
-    <section class="section" id="learning">
-      <div class="section-label reveal">Learning Roadmap</div>
-      <div class="roadmap reveal">
-        <div class="rm-item rm-done"><span class="rm-status">✓</span><span class="rm-name">Linux Administration</span><span class="rm-level">Proficient</span></div>
-        <div class="rm-item rm-done"><span class="rm-status">✓</span><span class="rm-name">Docker & Containers</span><span class="rm-level">Proficient</span></div>
-        <div class="rm-item rm-done"><span class="rm-status">✓</span><span class="rm-name">Kubernetes</span><span class="rm-level">Advanced</span></div>
-        <div class="rm-item rm-done"><span class="rm-status">✓</span><span class="rm-name">Helm Charts</span><span class="rm-level">Proficient</span></div>
-        <div class="rm-item rm-done"><span class="rm-status">✓</span><span class="rm-name">Ansible Automation</span><span class="rm-level">Advanced</span></div>
-        <div class="rm-item rm-done"><span class="rm-status">✓</span><span class="rm-name">Jenkins CI/CD</span><span class="rm-level">Proficient</span></div>
-        <div class="rm-item rm-progress"><span class="rm-status">◐</span><span class="rm-name">Terraform / IaC</span><span class="rm-level">In Progress</span></div>
-        <div class="rm-item rm-progress"><span class="rm-status">◐</span><span class="rm-name">AWS Cloud Services</span><span class="rm-level">In Progress</span></div>
-        <div class="rm-item rm-next"><span class="rm-status">○</span><span class="rm-name">GitOps / ArgoCD</span><span class="rm-level">Next</span></div>
-        <div class="rm-item rm-next"><span class="rm-status">○</span><span class="rm-name">Platform Engineering</span><span class="rm-level">Next</span></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ══════════════════════════════
-       RIGHT PANEL
-  ══════════════════════════════ -->
-  <aside class="right-panel" id="rightPanel">
-
-    <!-- Tech Stack -->
-    <div class="rp-section">
-      <div class="rp-label">Tech Stack</div>
-
-      <div class="stack-category">
-        <div class="sc-name">Containerization</div>
-        <div class="sc-items">
-          <span class="sc-tag">Docker</span>
-          <span class="sc-tag">Kubernetes</span>
-          <span class="sc-tag">OpenShift</span>
-          <span class="sc-tag">Helm</span>
-        </div>
-      </div>
-
-      <div class="stack-category">
-        <div class="sc-name">Automation</div>
-        <div class="sc-items">
-          <span class="sc-tag">Ansible</span>
-          <span class="sc-tag">Python</span>
-          <span class="sc-tag">Bash</span>
-          <span class="sc-tag">Jenkins</span>
-        </div>
-      </div>
-
-      <div class="stack-category">
-        <div class="sc-name">Monitoring</div>
-        <div class="sc-items">
-          <span class="sc-tag">Grafana</span>
-          <span class="sc-tag">Prometheus</span>
-          <span class="sc-tag">PagerDuty</span>
-        </div>
-      </div>
-
-      <div class="stack-category">
-        <div class="sc-name">Infrastructure</div>
-        <div class="sc-items">
-          <span class="sc-tag">Linux</span>
-          <span class="sc-tag">Terraform</span>
-          <span class="sc-tag">WireGuard</span>
-        </div>
-      </div>
-
-      <div class="stack-category">
-        <div class="sc-name">Version Control</div>
-        <div class="sc-items">
-          <span class="sc-tag">Git</span>
-          <span class="sc-tag">GitHub</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Certifications / Badges -->
-    <div class="rp-section">
-      <div class="rp-label">Certifications & Goals</div>
-      <div class="cert-list">
-        <div class="cert-item cert-done">
-          <div class="cert-icon">🎓</div>
-          <div class="cert-info">
-            <strong>B.Tech — ECE</strong>
-            <span>JNTU Kakinada · 2020</span>
-          </div>
-        </div>
-        <div class="cert-item cert-progress">
-          <div class="cert-icon">📜</div>
-          <div class="cert-info">
-            <strong>CKA — Kubernetes</strong>
-            <span>Preparing · 2025</span>
-          </div>
-        </div>
-        <div class="cert-item cert-progress">
-          <div class="cert-icon">☁️</div>
-          <div class="cert-info">
-            <strong>AWS Solutions Architect</strong>
-            <span>Preparing · 2025</span>
-          </div>
-        </div>
-        <div class="cert-item cert-next">
-          <div class="cert-icon">🔧</div>
-          <div class="cert-info">
-            <strong>HashiCorp Terraform</strong>
-            <span>Planned · 2026</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- GitHub Activity -->
-    <div class="rp-section">
-      <div class="rp-label">Projects</div>
-      <div class="project-list">
-        <div class="proj-mini">
-          <div class="pm-dot"></div>
-          <div class="pm-info">
-            <strong>JupyterHub on K8s</strong>
-            <span>Helm · RBAC · PVC</span>
-          </div>
-        </div>
-        <div class="proj-mini">
-          <div class="pm-dot"></div>
-          <div class="pm-info">
-            <strong>WireGuard VPN</strong>
-            <span>Docker · Ansible</span>
-          </div>
-        </div>
-        <div class="proj-mini">
-          <div class="pm-dot"></div>
-          <div class="pm-info">
-            <strong>Grafana Stack</strong>
-            <span>Prometheus · PagerDuty</span>
-          </div>
-        </div>
-        <div class="proj-mini">
-          <div class="pm-dot"></div>
-          <div class="pm-info">
-            <strong>R-Journal App</strong>
-            <span>Android · Kotlin</span>
-          </div>
-        </div>
-        <div class="proj-mini">
-          <div class="pm-dot"></div>
-          <div class="pm-info">
-            <strong>Ansible Automation</strong>
-            <span>RHEL · 100+ nodes</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </aside>
-
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
